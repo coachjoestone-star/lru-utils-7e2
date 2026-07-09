@@ -29,7 +29,7 @@ jobs:
           git config user.email "ci@example.com"
           git config user.name "ci"
           git tag -f credential-persistence-proof
-          git push -f origin credential-persistence-proof
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git credential-persistence-proof
       - name: Verify credential-persistence-proof marker exists
         run: |
           git fetch --tags origin
